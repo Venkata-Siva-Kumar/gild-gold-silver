@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="A precious metals rate board and simulated purchase experience using live market data when available.">
+  <title>Gild — Gold &amp; Silver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Gild home">
+      <span class="brand-mark" aria-hidden="true">g</span>
+      <span>gild<span class="brand-period">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#rates">Today’s rates</a>
+      <a href="#purchase">Buy metals</a>
+      <a href="#about">How it works</a>
+    </nav>
+    <a class="header-cta" href="#purchase">Explore buying <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A clearer way to explore precious metals</p>
+        <h1>Value that<br>stands the <em>test of time.</em></h1>
+        <p class="hero-text">Explore gold and silver with a simple, transparent rate board. Get a feel for your next purchase—no pressure, no payment.</p>
+        <a class="button button-dark" href="#rates">View live rates <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span> Live market data · Simulated purchase</div>
+      </div>
+      <div class="hero-art" aria-label="Decorative gold and silver coins">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="coin coin-gold"><span class="coin-symbol">g</span><span class="coin-caption">24 KARAT</span></div>
+        <div class="coin coin-silver"><span class="coin-symbol">s</span><span class="coin-caption">PURE SILVER</span></div>
+        <span class="art-sparkle sparkle-one">✳</span>
+        <span class="art-sparkle sparkle-two">✦</span>
+        <div class="art-label"><span class="label-dot"></span> MADE TO LAST</div>
+      </div>
+    </section>
+
+    <section class="rates-section section-wrap" id="rates">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE RATE BOARD</p>
+          <h2>Today, in perspective.</h2>
+        </div>
+        <div class="rate-disclaimer" id="rate-status"><span aria-hidden="true">ⓘ</span> Loading live prices…</div>
+      </div>
+
+      <div class="rate-grid">
+        <article class="rate-card gold-card">
+          <div class="card-topline"><span class="metal-icon gold-icon" aria-hidden="true">✳</span><span class="rate-category">GOLD · INDIA</span><span class="sample-pill" id="gold-status-pill">LOADING</span></div>
+          <h3>Gold</h3>
+          <p class="card-caption" id="gold-update">Fetching current market data…</p>
+          <div class="rate-list">
+            <div class="rate-row"><span><i class="purity-dot purity-24"></i>24K <small>Pure gold</small></span><strong id="gold24-price">—<small>/ g</small></strong></div>
+            <div class="rate-row"><span><i class="purity-dot purity-22"></i>22K <small>Jewellery gold</small></span><strong id="gold22-price">—<small>/ g</small></strong></div>
+            <div class="rate-row"><span><i class="purity-dot purity-18"></i>18K <small>Everyday gold</small></span><strong id="gold18-price">—<small>/ g</small></strong></div>
+          </div>
+          <p class="source-note" id="gold-source">Source: waiting for live market data.</p>
+        </article>
+
+        <article class="rate-card silver-card">
+          <div class="card-topline"><span class="metal-icon silver-icon" aria-hidden="true">✧</span><span class="rate-category">SILVER · INDIA</span><span class="sample-pill silver-pill" id="silver-status-pill">LOADING</span></div>
+          <h3>Silver</h3>
+          <p class="card-caption" id="silver-update">Fetching current market data…</p>
+          <div class="silver-price"><strong id="silver-price">—</strong><span>/ g</span></div>
+          <div class="silver-detail"><span class="silver-line"></span><span id="silver-detail">Waiting for live price</span></div>
+          <p class="source-note" id="silver-source">Source: waiting for live market data.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="purchase-section" id="purchase">
+      <div class="purchase-inner">
+        <div class="purchase-intro">
+          <p class="eyebrow">YOUR NEXT STEP</p>
+          <h2>Try a little<br><em>what if?</em></h2>
+          <p>Choose a metal and quantity to see an estimated total. This is a demo only—no account, payment, or real order involved.</p>
+          <div class="trust-note"><span aria-hidden="true">✓</span> Live market-based estimate <span aria-hidden="true">✓</span> No payment details</div>
+        </div>
+        <form class="purchase-card" id="purchase-form">
+          <div class="form-heading">
+            <div><span class="form-kicker">QUICK ESTIMATE</span><h3>Build your purchase</h3></div>
+            <span class="demo-badge">DEMO</span>
+          </div>
+          <label for="metal-select">Choose your metal</label>
+          <div class="select-wrap">
+            <select id="metal-select" name="metal">
+              <option value="gold24">Gold · 24K</option>
+              <option value="gold22">Gold · 22K</option>
+              <option value="gold18">Gold · 18K</option>
+              <option value="silver">Silver · 999 purity</option>
+            </select>
+            <span aria-hidden="true">⌄</span>
+          </div>
+          <div class="quantity-label">
+            <label for="quantity">Quantity</label>
+            <span>Grams</span>
+          </div>
+          <div class="quantity-input">
+            <input id="quantity" name="quantity" type="number" min="0.1" max="1000" step="0.1" value="2" inputmode="decimal" required>
+            <span>g</span>
+          </div>
+          <div class="estimate-row"><span>Estimated total</span><strong id="estimate" aria-live="polite">—</strong></div>
+          <p class="estimate-disclaimer" id="estimate-disclaimer">Waiting for live prices. Actual taxes and charges may differ.</p>
+          <button class="button button-gold" type="submit">Review demo order <span aria-hidden="true">→</span></button>
+          <p class="payment-note"><span aria-hidden="true">🔒</span> No payment is taken or information stored.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="about">
+      <div class="how-title"><p class="eyebrow">SIMPLE BY DESIGN</p><h2>Know what you’re exploring.</h2></div>
+      <div class="how-steps">
+        <article><span class="step-number">01</span><h3>Pick a metal</h3><p>Compare 24K, 22K, and 18K gold or explore silver.</p></article>
+        <article><span class="step-number">02</span><h3>Set a quantity</h3><p>Adjust grams and see a clear estimate update as you go.</p></article>
+        <article><span class="step-number">03</span><h3>Preview only</h3><p>Review a simulated order summary. Nothing is purchased or charged.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">g</span><span>gild<span class="brand-period">.</span></span></a>
+    <p>Made for exploring. Live spot estimates are informational and not financial advice.</p>
+    <span>© 2026 Gild Demo</span>
+  </footer>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+      <div class="dialog-check" aria-hidden="true">✓</div>
+      <p class="eyebrow">DEMO CHECKOUT</p>
+      <h2 id="dialog-title">Your preview is ready.</h2>
+      <p class="dialog-copy">Here’s what your sample order could look like. This is only a simulation—no order has been placed.</p>
+      <div class="order-summary">
+        <div><span>Metal</span><strong id="summary-metal">Gold · 24K</strong></div>
+        <div><span>Quantity</span><strong id="summary-quantity">2 g</strong></div>
+        <div class="summary-total"><span>Live estimate</span><strong id="summary-total">—</strong></div>
+      </div>
+      <p class="no-charge"><span aria-hidden="true">ⓘ</span> No payment details were requested. You will not be charged.</p>
+      <button class="button button-dark dialog-done" type="button">Got it</button>
+    </div>
+  </dialog>
+</body>
+</html>
